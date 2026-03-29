@@ -15,9 +15,9 @@ sources:
     max_tokens: 10  # QA 테스트용: 10단어만 처리
     notes: "QA Sample from SCOWL wordlist"
 
-  # Wiktionary - 영어 제목 (전체)
+  # Wiktionary - 영어 제목 (샘플 10개)
   - id: wiktionary_en
-    name: English Wiktionary Titles
+    name: English Wiktionary Titles (QA Sample)
     tier: 1
     type: wiktionary_titles
     url: "https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles-in-ns0.gz"
@@ -26,7 +26,8 @@ sources:
     priority: 2
     incremental_key: file_hash
     enabled: true
-    notes: "All English Wiktionary page titles"
+    max_tokens: 10  # QA 테스트용: 10단어만 처리
+    notes: "QA Sample from English Wiktionary titles"
 
   # Wikipedia 영어 제목 - 샘플 (10개)
   - id: wikipedia_en_titles

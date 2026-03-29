@@ -1,0 +1,15 @@
+2026-03-30 00:27:55,929 [WARNING] src.config_loader: Unknown source type: wiktionary_titles
+2026-03-30 00:27:55,937 [INFO] src.dedup: [DEDUP] Loaded Bloom filter from disk
+2026-03-30 00:27:55,959 [INFO] src.pipeline: [PIPELINE] Starting run: run_1774798075_7b9b0322
+2026-03-30 00:27:55,960 [INFO] src.pipeline: [PIPELINE] Loaded 6 sources
+2026-03-30 00:27:55,960 [INFO] src.source_loader: [SKIP] scowl_wordlist - already processed at 2026-03-29T15:04:43.232391
+2026-03-30 00:27:55,960 [INFO] src.source_loader: [RETRY] wiktionary_en - never completed
+2026-03-30 00:27:55,960 [INFO] src.source_loader: [SKIP] wikipedia_en_titles - already processed at 2026-03-29T15:18:37.761987
+2026-03-30 00:27:55,960 [INFO] src.source_loader: [SKIP] wordnet_31 - already processed at 2026-03-29T15:18:41.785229
+2026-03-30 00:27:55,960 [INFO] src.source_loader: [SKIP] kaikki_en - disabled
+2026-03-30 00:27:55,960 [INFO] src.source_loader: [SKIP] test_wordlist_local - disabled
+2026-03-30 00:27:55,960 [INFO] src.pipeline: [PIPELINE] Incremental targets: 1
+2026-03-30 00:27:56,476 [INFO] src.pipeline: [PIPELINE] Processing: wiktionary_en (wiktionary_titles)
+2026-03-30 00:27:56,476 [INFO] src.downloader: [DOWNLOAD] https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles-in-ns0.gz -> data\raw\wiktionary_en\enwiktionary-latest-all-titles-in-ns0.gz (attempt 1)
+2026-03-30 00:28:03,105 [INFO] src.downloader: [DONE] Downloaded: data\raw\wiktionary_en\enwiktionary-latest-all-titles-in-ns0.gz (27,061,659 bytes)
+2026-03-30 00:28:03,129 [INFO] src.pipeline: [PIPELINE] Downloaded: data\raw\wiktionary_en\enwiktionary-latest-all-titles-in-ns0.gz

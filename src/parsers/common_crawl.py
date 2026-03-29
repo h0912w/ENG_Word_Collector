@@ -25,24 +25,26 @@ class CommonCrawlWETParser:
     def __init__(self, source_type: str = "common_crawl_wet"):
         self.source_type = source_type
 
-    def parse(self, file_path: Path) -> Iterator[str]:
+    def parse(self, file_path: Path, max_tokens: int = None) -> Iterator[str]:
         if not HAS_WARCIO:
             logger.error("[CC] warcio not available")
             return
         suffix = "".join(file_path.suffixes).lower()
         if file_path.suffix == ".gz":
-            yield from self._parse_wet_gz(file_path)
+            yield from self._parse_wet_gz(file_path, max_tokens)
         elif file_path.suffix == ".paths":
             # paths file - skip, handled at pipeline level
             return
         else:
-            yield from self._parse_wet_gz(file_path)
+            yield from self._parse_wet_gz(file_path, max_tokens)
 
-    def _parse_wet_gz(self, file_path: Path) -> Iterator[str]:
+    def _parse_wet_gz(self, file_path: Path, max_tokens: int = None) -> Iterator[str]:
         count = 0
         try:
             with open(file_path, "rb") as f:
                 for record in ArchiveIterator(f):
+                    if max_tokens and count >= max_tokens:
+                        break
                     if record.rec_type != "conversion":
                         continue
                     content = record.content_stream().read()
@@ -51,6 +53,8 @@ class CommonCrawlWETParser:
                     except Exception:
                         continue
                     for m in WORD_RE.finditer(text):
+                        if max_tokens and count >= max_tokens:
+                            break
                         w = m.group()
                         if 2 <= len(w) <= 100:
                             yield w

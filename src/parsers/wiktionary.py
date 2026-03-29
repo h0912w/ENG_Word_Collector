@@ -26,7 +26,7 @@ class WiktionaryParser:
     def __init__(self, source_type: str = "wiktionary_xml"):
         self.source_type = source_type
 
-    def parse(self, file_path: Path) -> Iterator[str]:
+    def parse(self, file_path: Path, max_tokens: int = None) -> Iterator[str]:
         """Yield raw token strings from Wiktionary dump."""
         open_fn = _get_open_fn(file_path)
         count = 0
@@ -34,17 +34,24 @@ class WiktionaryParser:
             with open_fn(file_path, "rb") as raw:
                 context = etree.iterparse(raw, events=("end",), tag=PAGE_TAG, recover=True)
                 for _event, page_elem in context:
+                    if max_tokens and count >= max_tokens:
+                        break
                     title, text = _extract_page(page_elem)
                     page_elem.clear(keep_tail=True)
                     if not title or not text:
                         continue
                     # Yield the title itself
                     yield title.strip()
+                    count += 1
+                    if max_tokens and count >= max_tokens:
+                        break
                     # If English section exists, yield words from it
                     if EN_SECTION_RE.search(text):
-                        for word in _extract_words_from_text(text):
+                        for word in _extract_words_from_text(text, max_tokens - count if max_tokens else None):
                             yield word
                             count += 1
+                            if max_tokens and count >= max_tokens:
+                                break
         except Exception as e:
             logger.error(f"[WIKTIONARY] Parse error: {e}")
         logger.info(f"[WIKTIONARY] Yielded ~{count} tokens from text")
@@ -74,14 +81,20 @@ def _extract_page(elem):
     return title, text
 
 
-def _extract_words_from_text(text: str) -> Iterator[str]:
+def _extract_words_from_text(text: str, max_tokens: int = None) -> Iterator[str]:
+    count = 0
     # Extract headwords and form lines
     for line in text.splitlines():
+        if max_tokens and count >= max_tokens:
+            break
         line = line.strip()
         if not line or line.startswith("#") or line.startswith("[[File"):
             continue
         # Extract word-like tokens from line
         for m in WORD_RE.finditer(line):
+            if max_tokens and count >= max_tokens:
+                break
             w = m.group()
             if 2 <= len(w) <= 100:
                 yield w
+                count += 1

@@ -154,11 +154,11 @@ class Pipeline:
         # QA 테스트용: max_tokens 설정이 있으면 그만큼만 처리
         max_tokens = src.max_tokens if hasattr(src, 'max_tokens') and src.max_tokens else None
 
-        for raw_token in parser.parse(local_path):
+        for raw_token in parser.parse(local_path, max_tokens=max_tokens):
             extracted += 1
             self.run_stats.tokens_extracted += 1
 
-            # QA 테스트용: max_tokens에 도달하면 중단
+            # QA 테스트용: max_tokens에 도달하면 중단 (parser에서도 처리하지만 이중 확인)
             if max_tokens and extracted > max_tokens:
                 logger.info(f"[QA] Reached max_tokens={max_tokens} for {src.id}, stopping")
                 break
