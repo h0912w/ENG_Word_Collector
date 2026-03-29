@@ -19,6 +19,7 @@ __all__ = [
 
 PARSER_MAP = {
     "wiktionary_xml": WiktionaryParser,
+    "wiktionary_titles": WikipediaTitlesParser,  # Wiktionary page titles
     "kaikki_jsonl": KaikkiParser,
     "wordlist_txt": ScowlParser,
     "wordnet_index": WordNetParser,

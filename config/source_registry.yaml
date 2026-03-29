@@ -15,19 +15,18 @@ sources:
     max_tokens: 10  # QA 테스트용: 10단어만 처리
     notes: "QA Sample from SCOWL wordlist"
 
-  # Wiktionary - 영어 사전 (샘플 10개)
+  # Wiktionary - 영어 제목 (전체)
   - id: wiktionary_en
-    name: English Wiktionary (QA Sample)
+    name: English Wiktionary Titles
     tier: 1
-    type: wiktionary_xml
-    url: "https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles1.xml-p1p41242.bz2"
-    format: xml
+    type: wiktionary_titles
+    url: "https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles-in-ns0.gz"
+    format: txt
     license: CC-BY-SA
     priority: 2
     incremental_key: file_hash
     enabled: true
-    max_tokens: 10  # QA 테스트용: 10단어만 처리
-    notes: "QA Sample from English Wiktionary"
+    notes: "All English Wiktionary page titles"
 
   # Wikipedia 영어 제목 - 샘플 (10개)
   - id: wikipedia_en_titles
