@@ -1,0 +1,28 @@
+# Normalization rules
+level_1:
+  unicode_form: NFKC
+  strip_whitespace: true
+  remove_control_chars: true
+  collapse_internal_spaces: true
+
+level_2:
+  casefold: true
+  # Optional: normalize hyphens to canonical form
+  normalize_hyphens: false
+
+dedupe_basis: canonical  # use canonical key for dedup; keep raw variant
+
+tier_assignment:
+  tier_1_lexicon:
+    sources: [wiktionary_en, kaikki_en, scowl_wordlist, wordnet_31]
+  tier_2_entity:
+    sources: [wikipedia_en_titles]
+  tier_3_web_clean:
+    sources: [common_crawl_wet]
+    quality_score_min: 0.8
+  tier_4_web_longtail:
+    sources: [common_crawl_wet]
+    quality_score_min: 0.5
+  tier_5_noisy:
+    sources: [common_crawl_wet]
+    quality_score_min: 0.0

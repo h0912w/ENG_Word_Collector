@@ -1,0 +1,25 @@
+# Tokenization rules
+patterns:
+  # Core pattern: letters, digits, hyphens, apostrophes
+  - name: standard
+    regex: "[a-zA-Z][a-zA-Z0-9'\\-]*[a-zA-Z0-9]|[a-zA-Z]"
+    description: "Standard English tokens with apostrophe and hyphen"
+    enabled: true
+
+  - name: abbreviation
+    regex: "[A-Z]{2,}(?:\\.[A-Z]+)+"
+    description: "Uppercase abbreviations like U.S.A."
+    enabled: true
+
+  - name: alphanumeric
+    regex: "[a-zA-Z][a-zA-Z0-9]{1,}[0-9]|[0-9][a-zA-Z][a-zA-Z0-9]*"
+    description: "Mixed alphanumeric tokens like h264, mp3, i18n"
+    enabled: true
+
+min_length: 2
+max_length: 100
+
+# Characters that trigger review (not exclusion)
+review_patterns:
+  - "\\d{4,}"      # 4+ consecutive digits
+  - "(..)\\1{3,}"  # excessive repetition

@@ -1,0 +1,85 @@
+# Source Registry - QA 테스트용 소스 (실제 운영 소스, 각 10개씩)
+sources:
+
+  # SCOWL wordlist - 샘플 (10개만)
+  - id: scowl_wordlist
+    name: SCOWL Wordlist (QA Sample)
+    tier: 1
+    type: wordlist_txt
+    url: "https://github.com/dwyl/english-words/raw/master/words_alpha.txt"
+    format: txt
+    license: MIT
+    priority: 1
+    incremental_key: file_hash
+    enabled: true
+    max_tokens: 10  # QA 테스트용: 10단어만 처리
+    notes: "QA Sample from SCOWL wordlist"
+
+  # Wiktionary - 영어 사전 (샘플 10개)
+  - id: wiktionary_en
+    name: English Wiktionary (QA Sample)
+    tier: 1
+    type: wiktionary_xml
+    url: "https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles1.xml-p1p41242.bz2"
+    format: xml
+    license: CC-BY-SA
+    priority: 2
+    incremental_key: file_hash
+    enabled: true
+    max_tokens: 10  # QA 테스트용: 10단어만 처리
+    notes: "QA Sample from English Wiktionary"
+
+  # Wikipedia 영어 제목 - 샘플 (10개)
+  - id: wikipedia_en_titles
+    name: Wikipedia English Titles (QA Sample)
+    tier: 2
+    type: wikipedia_titles
+    url: "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-all-titles-in-ns0.gz"
+    format: txt
+    license: CC-BY-SA
+    priority: 3
+    incremental_key: file_hash
+    enabled: true
+    max_tokens: 10  # QA 테스트용: 10단어만 처리
+    notes: "QA Sample Wikipedia titles"
+
+  # WordNet 3.1 - 영어 단어DB (샘플 10개)
+  - id: wordnet_31
+    name: WordNet 3.1 (QA Sample)
+    tier: 1
+    type: wordnet_index
+    url: "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+    format: txt
+    license: MIT
+    priority: 4
+    incremental_key: file_hash
+    enabled: true
+    max_tokens: 10  # QA 테스트용: 10단어만 처리
+    notes: "QA Sample from WordNet"
+
+  # Kaikki.org - 사전 통합 (샘플 10개)
+  - id: kaikki_en
+    name: Kaikki English Dictionary (QA Sample)
+    tier: 1
+    type: kaikki_jsonl
+    url: "https://kaikki.org/dictionary/rawdata.html"
+    format: jsonl
+    license: various
+    priority: 5
+    incremental_key: file_hash
+    enabled: false  # 대용량 파일이라 QA 테스트에서는 비활성화
+    max_tokens: 10
+    notes: "QA Sample from Kaikki - disabled for QA due to size"
+
+  # 로컬 테스트용 (백업)
+  - id: test_wordlist_local
+    name: Local Test Wordlist
+    tier: 1
+    type: wordlist_txt
+    url: "data/test_wordlist.txt"
+    format: txt
+    license: MIT
+    priority: 99
+    incremental_key: file_hash
+    enabled: false  # QA 테스트에서는 비활성화
+    notes: "Local test file - disabled for QA testing"

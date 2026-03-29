@@ -1,0 +1,34 @@
+# Runtime configuration
+run:
+  batch_size: 10000
+  max_retries: 3
+  retry_delay_sec: 5
+  log_level: INFO
+
+paths:
+  raw: data/raw
+  stage: data/stage
+  warehouse: data/warehouse
+  registry: data/registry
+  catalog: data/catalog
+  reports: output/reports
+  exports: output/exports
+  samples: output/samples
+  harvest_history: data/harvest_history.json
+
+storage:
+  shard_max_rows: 500000
+  shard_prefix_len: 2
+  parquet_compression: zstd
+  registry_map_size_gb: 10
+
+bloom_filter:
+  capacity: 100000000
+  error_rate: 0.001
+
+tokenizer:
+  min_length: 2
+  max_length: 100
+
+quality:
+  sample_size: 1000
