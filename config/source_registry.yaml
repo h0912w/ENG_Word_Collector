@@ -1,9 +1,9 @@
-# Source Registry - QA 테스트용 소스 (실제 운영 소스, 각 10개씩)
+# Source Registry - Production (1000만 개 단어 수집 목표)
 sources:
 
-  # SCOWL wordlist - 샘플 (10개만)
+  # SCOWL wordlist - 전체
   - id: scowl_wordlist
-    name: SCOWL Wordlist (QA Sample)
+    name: SCOWL Wordlist
     tier: 1
     type: wordlist_txt
     url: "https://github.com/dwyl/english-words/raw/master/words_alpha.txt"
@@ -12,12 +12,11 @@ sources:
     priority: 1
     incremental_key: file_hash
     enabled: true
-    max_tokens: 10  # QA 테스트용: 10단어만 처리
-    notes: "QA Sample from SCOWL wordlist"
+    notes: "SCOWL wordlist - ~370K words"
 
-  # Wiktionary - 영어 제목 (샘플 10개)
+  # Wiktionary - 영어 제목 (전체)
   - id: wiktionary_en
-    name: English Wiktionary Titles (QA Sample)
+    name: English Wiktionary Titles
     tier: 1
     type: wiktionary_titles
     url: "https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles-in-ns0.gz"
@@ -26,12 +25,11 @@ sources:
     priority: 2
     incremental_key: file_hash
     enabled: true
-    max_tokens: 10  # QA 테스트용: 10단어만 처리
-    notes: "QA Sample from English Wiktionary titles"
+    notes: "All English Wiktionary page titles - ~4M words"
 
-  # Wikipedia 영어 제목 - 샘플 (10개)
+  # Wikipedia 영어 제목 (전체)
   - id: wikipedia_en_titles
-    name: Wikipedia English Titles (QA Sample)
+    name: Wikipedia English Titles
     tier: 2
     type: wikipedia_titles
     url: "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-all-titles-in-ns0.gz"
@@ -40,12 +38,11 @@ sources:
     priority: 3
     incremental_key: file_hash
     enabled: true
-    max_tokens: 10  # QA 테스트용: 10단어만 처리
-    notes: "QA Sample Wikipedia titles"
+    notes: "All Wikipedia English page titles - ~10M words"
 
-  # WordNet 3.1 - 영어 단어DB (샘플 10개)
+  # WordNet 3.1 - 영어 단어DB (전체)
   - id: wordnet_31
-    name: WordNet 3.1 (QA Sample)
+    name: WordNet 3.1
     tier: 1
     type: wordnet_index
     url: "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
@@ -54,12 +51,11 @@ sources:
     priority: 4
     incremental_key: file_hash
     enabled: true
-    max_tokens: 10  # QA 테스트용: 10단어만 처리
-    notes: "QA Sample from WordNet"
+    notes: "WordNet 3.1 - ~150K words"
 
-  # Kaikki.org - 사전 통합 (샘플 10개)
+  # Kaikki.org - 사전 통합 (비활성화 - URL 페이지)
   - id: kaikki_en
-    name: Kaikki English Dictionary (QA Sample)
+    name: Kaikki English Dictionary
     tier: 1
     type: kaikki_jsonl
     url: "https://kaikki.org/dictionary/rawdata.html"
@@ -67,11 +63,10 @@ sources:
     license: various
     priority: 5
     incremental_key: file_hash
-    enabled: false  # 대용량 파일이라 QA 테스트에서는 비활성화
-    max_tokens: 10
-    notes: "QA Sample from Kaikki - disabled for QA due to size"
+    enabled: false
+    notes: "Kaikki - disabled, need direct JSONL URL"
 
-  # 로컬 테스트용 (백업)
+  # 로컬 테스트용
   - id: test_wordlist_local
     name: Local Test Wordlist
     tier: 1
@@ -81,5 +76,5 @@ sources:
     license: MIT
     priority: 99
     incremental_key: file_hash
-    enabled: false  # QA 테스트에서는 비활성화
-    notes: "Local test file - disabled for QA testing"
+    enabled: false
+    notes: "Local test file"
