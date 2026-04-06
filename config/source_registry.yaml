@@ -12,7 +12,8 @@ sources:
     priority: 1
     incremental_key: file_hash
     enabled: true
-    notes: "SCOWL wordlist - ~370K words"
+    max_tokens: 10
+    notes: "SCOWL wordlist - ~370K words (QA: 10개)"
 
   # Wiktionary - 영어 제목 (전체)
   - id: wiktionary_en
@@ -25,7 +26,8 @@ sources:
     priority: 2
     incremental_key: file_hash
     enabled: true
-    notes: "All English Wiktionary page titles - ~4M words"
+    max_tokens: 10
+    notes: "All English Wiktionary page titles - ~4M words (QA: 10개)"
 
   # Wikipedia 영어 제목 (전체)
   - id: wikipedia_en_titles
@@ -38,7 +40,8 @@ sources:
     priority: 3
     incremental_key: file_hash
     enabled: true
-    notes: "All Wikipedia English page titles - ~10M words"
+    max_tokens: 10
+    notes: "All Wikipedia English page titles - ~10M words (QA: 10개)"
 
   # WordNet 3.1 - 영어 단어DB (전체)
   - id: wordnet_31
@@ -51,7 +54,8 @@ sources:
     priority: 4
     incremental_key: file_hash
     enabled: true
-    notes: "WordNet 3.1 - ~150K words"
+    max_tokens: 10
+    notes: "WordNet 3.1 - ~150K words (QA: 10개)"
 
   # Kaikki.org - 사전 통합 (비활성화 - URL 페이지)
   - id: kaikki_en
@@ -65,6 +69,20 @@ sources:
     incremental_key: file_hash
     enabled: false
     notes: "Kaikki - disabled, need direct JSONL URL"
+
+  # Common Crawl WET - 대규모 웹 텍스트
+  - id: common_crawl_wet
+    name: Common Crawl WET
+    tier: 2
+    type: common_crawl_wet
+    url: "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-23/segments/1685224643388.45/wet/CC-MAIN-20230527223515-20230528013515-00000.warc.wet.gz"
+    format: wet
+    license: CC0
+    priority: 6
+    incremental_key: file_hash
+    enabled: true
+    max_tokens: 10
+    notes: "Common Crawl - 웹 텍스트 추출 (QA 테스트: 10개 제한)"
 
   # 로컬 테스트용
   - id: test_wordlist_local

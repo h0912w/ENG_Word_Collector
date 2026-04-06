@@ -80,7 +80,8 @@ if HAS_PYDANTIC:
         def validate_type(cls, v):
             valid_types = {
                 "wiktionary_xml", "kaikki_jsonl", "wordlist_txt",
-                "wordnet_index", "wikipedia_titles", "common_crawl_wet"
+                "wordnet_index", "wikipedia_titles", "common_crawl_wet",
+                "wiktionary_titles"
             }
             if v not in valid_types:
                 # Log warning but don't fail - allow custom types
